@@ -1,7 +1,8 @@
 import "./globals.css";
 import { Cairo } from "next/font/google";
 
-const cairo = Cairo({ subsets: ["arabic", "latin"], weight: ["400", "600", "800"] });
+// خط متغيّر: ملف واحد لكل لغة بدل 3 ملفات، فالصفحة تفتح أسرع
+const cairo = Cairo({ subsets: ["arabic", "latin"], display: "swap" });
 
 export const metadata = {
   title: "خطوة ستور | متجر الأحذية في مصر",
