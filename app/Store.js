@@ -1,5 +1,5 @@
 "use client";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { CATEGORIES, OFFERS, hrefFor } from "../lib/categories";
@@ -13,7 +13,7 @@ const PHONE = /^01[0125]\d{8}$/;
 const clean = (s) => s.replace(/[٠-٩]/g, (d) => "٠١٢٣٤٥٦٧٨٩".indexOf(d)).replace(/[\s-]/g, "");
 const CUST0 = { name: "", phone: "", phone2: "", gov: "", area: "", address: "" };
 
-export default function Store({ initial, failed, initialCat = "الكل" }) {
+export default function Store({ initial, failed, initialCat = "الكل", product = null }) {
   const items = initial;
   const state = failed ? "error" : "ok";
   const cat = initialCat;
@@ -21,6 +21,22 @@ export default function Store({ initial, failed, initialCat = "الكل" }) {
   const [sel, setSel] = useState({});
   const [col, setCol] = useState({});
   const [cart, setCart] = useState([]);
+  const [ready, setReady] = useState(false);
+
+  // السلة بتفضل محفوظة لما الزبون يتنقل بين الصفحات
+  useEffect(() => {
+    try {
+      const s = localStorage.getItem("khotwa-cart");
+      if (s) setCart(JSON.parse(s));
+    } catch {}
+    setReady(true);
+  }, []);
+  useEffect(() => {
+    if (!ready) return;
+    try {
+      localStorage.setItem("khotwa-cart", JSON.stringify(cart));
+    } catch {}
+  }, [cart, ready]);
   const [open, setOpen] = useState(false);
   const [msg, setMsg] = useState("");
   const [cust, setCust] = useState(CUST0);
@@ -110,21 +126,28 @@ export default function Store({ initial, failed, initialCat = "الكل" }) {
         </div>
       </header>
 
-      <section className="hero">
-        <div className="wrap">
-          <h1>{cat === "الكل" ? "أحذية بس. مقاسك وسعرك وعلى باب بيتك." : cat}</h1>
-          <p>رياضي وكاجوال وكلاسيك للرجالي والحريمي والأطفال.</p>
-        </div>
-      </section>
+      {!product && (
+        <section className="hero">
+          <div className="wrap">
+            <h1>{cat === "الكل" ? "أحذية بس. مقاسك وسعرك وعلى باب بيتك." : cat}</h1>
+            <p>رياضي وكاجوال وكلاسيك للرجالي والحريمي والأطفال.</p>
+          </div>
+        </section>
+      )}
 
       <main className="wrap">
+        {product && (
+          <div className="crumbs">
+            <Link href="/">الرئيسية</Link> › <Link href={hrefFor(product.category)}>{product.category}</Link>
+          </div>
+        )}
         <nav className="cats" aria-label="الأقسام">
           {CATS.map((c) => (
             <Link key={c} href={hrefFor(c)} className="chip" aria-current={c === cat ? "page" : undefined}>{c}</Link>
           ))}
         </nav>
 
-        <div className="grid">
+        <div className={"grid" + (product ? " one" : "")}>
           {state === "loading" && <div className="note">جاري تحميل الأحذية...</div>}
           {state === "error" && <div className="note">مقدرناش نحمّل المنتجات. اتأكد من إعدادات Supabase وحاول تاني.</div>}
           {state === "ok" && !list.length && <div className="note">مفيش أحذية مطابقة. جرّب قسم تاني أو كلمة بحث مختلفة.</div>}
@@ -138,7 +161,11 @@ export default function Store({ initial, failed, initialCat = "الكل" }) {
                 ) : "👟"}
               </div>
               <div className="info">
-                <h3>{p.name}</h3>
+                {product ? (
+                  <h1 className="ph">{p.name}</h1>
+                ) : (
+                  <h3><Link href={"/product/" + p.id}>{p.name}</Link></h3>
+                )}
                 <div className="meta">{p.category}</div>
                 <div className="price">{p.price} ج.م{p.old_price ? <s>{p.old_price}</s> : null}</div>
                 {(p.colors || []).length > 0 && (

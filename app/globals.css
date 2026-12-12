@@ -72,3 +72,10 @@ footer{background:var(--dark);color:#C7CCD6;text-align:center;padding:22px 12px;
 
 a.chip{text-decoration:none;display:inline-block}
 .chip[aria-current="page"]{background:var(--dark);color:#fff;border-color:var(--dark)}
+
+.info h3 a{text-decoration:none}
+.info h3 a:hover{text-decoration:underline}
+.ph{margin:0;font-size:22px;line-height:1.4}
+.crumbs{padding:14px 0 0;font-size:14px;color:var(--mut)}
+.crumbs a{text-decoration:none}
+.grid.one{grid-template-columns:minmax(260px,480px)}
