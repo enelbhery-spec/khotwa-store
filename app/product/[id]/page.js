@@ -10,7 +10,9 @@ const COLS = "id,name,category,price,old_price,sizes,colors,image_url,badge,desc
 async function getOne(id) {
   const n = Number(id);
   if (!Number.isInteger(n)) return null;
-  const { data } = await supabase.from("products").select(COLS).eq("id", n).eq("active", true).maybeSingle();
+  const { data, error } = await supabase.from("products").select(COLS).eq("id", n).eq("active", true).maybeSingle();
+  // خطأ في قاعدة البيانات مش معناه إن المنتج مش موجود، فمنعرضش 404 غلط (وجوجل ما يحذفش الصفحة)
+  if (error) throw new Error(error.message);
   return data;
 }
 
