@@ -216,6 +216,7 @@ export default function Store({ initial, failed }) {
                     {field("cd", "العنوان بالتفصيل",
                       <textarea id="cd" placeholder="الشارع، رقم المبنى، الدور، الشقة، علامة مميزة" value={cust.address} onChange={(e) => set("address", e.target.value)} />, "address")}
                     <button className="btn" style={{ width: "100%", marginTop: 14 }}>أرسل الطلب على واتساب</button>
+                    <p className="meta" style={{ marginTop: 8 }}>هيفتح واتساب برسالة جاهزة. اضغط <b>إرسال</b> هناك لتأكيد طلبك، وبدون كده الطلب مش بيوصلنا.</p>
                   </form>
                 </>
               )}
