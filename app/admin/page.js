@@ -6,6 +6,22 @@ import { COLORS, splitColors } from "../../lib/colors";
 
 const SETS = { رجالي: "39,40,41,42,43,44", حريمي: "36,37,38,39,40,41", أطفال: "28,29,30,31,32,33" };
 const colorList = splitColors;
+
+// تصغير الصورة قبل الرفع (أقصى 1000 بكسل وصيغة WebP) عشان الموقع يفتح أسرع
+async function shrink(file, max = 1000) {
+  try {
+    const bmp = await createImageBitmap(file);
+    const k = Math.min(1, max / Math.max(bmp.width, bmp.height));
+    const c = document.createElement("canvas");
+    c.width = Math.round(bmp.width * k);
+    c.height = Math.round(bmp.height * k);
+    c.getContext("2d").drawImage(bmp, 0, 0, c.width, c.height);
+    const blob = await new Promise((r) => c.toBlob(r, "image/webp", 0.82));
+    return blob || null;
+  } catch {
+    return null;
+  }
+}
 const EMPTY = { name: "", category: CATEGORIES[0], price: "", old_price: "", sizes: SETS["رجالي"], colors: "", badge: "" };
 
 export default function Admin() {
@@ -77,9 +93,14 @@ export default function Admin() {
     try {
       let image_url = null;
       if (file) {
-        const ext = (file.name.split(".").pop() || "jpg").toLowerCase();
+        const small = await shrink(file);
+        const body = small || file;
+        const ext = small ? "webp" : (file.name.split(".").pop() || "jpg").toLowerCase();
         const path = `${Date.now()}-${Math.random().toString(36).slice(2, 8)}.${ext}`;
-        const up = await supabase.storage.from("product-images").upload(path, file);
+        const up = await supabase.storage.from("product-images").upload(path, body, {
+          contentType: small ? "image/webp" : file.type,
+          cacheControl: "31536000",
+        });
         if (up.error) throw up.error;
         image_url = supabase.storage.from("product-images").getPublicUrl(path).data.publicUrl;
       }
