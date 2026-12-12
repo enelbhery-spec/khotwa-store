@@ -69,6 +69,11 @@ export default function Store({ initial, failed, initialCat = "الكل", produc
         ? cs.map((i) => (i === f ? { ...i, q: i.q + 1 } : i))
         : [...cs, { id: p.id, n: p.name, p: Number(p.price), z, c, q: 1 }];
     });
+    window.gtag?.("event", "add_to_cart", {
+      currency: "EGP",
+      value: Number(p.price),
+      items: [{ item_id: String(p.id), item_name: p.name, item_category: p.category, price: Number(p.price), quantity: 1 }],
+    });
     toast("اتضاف للسلة");
   }
   function step(ix, d) {
@@ -103,6 +108,11 @@ export default function Store({ initial, failed, initialCat = "الكل", produc
       `\n\nالاسم: ${name}\nالموبايل: ${ph}` +
       (ph2 ? `\nموبايل بديل: ${ph2}` : "") +
       `\nالمحافظة: ${cust.gov}\nالمنطقة: ${cust.area.trim()}\nالعنوان: ${cust.address.trim()}`;
+    window.gtag?.("event", "begin_checkout", {
+      currency: "EGP",
+      value: grand,
+      items: cart.map((i) => ({ item_id: String(i.id), item_name: i.n, price: i.p, quantity: i.q })),
+    });
     window.open("https://wa.me/" + WA + "?text=" + encodeURIComponent(text), "_blank", "noopener");
   }
 

@@ -1,4 +1,5 @@
 import "./globals.css";
+import Analytics from "./Analytics";
 import { Cairo } from "next/font/google";
 
 // خط متغيّر: ملف واحد لكل لغة بدل 3 ملفات، فالصفحة تفتح أسرع
@@ -13,7 +14,10 @@ export const metadata = {
 export default function RootLayout({ children }) {
   return (
     <html lang="ar" dir="rtl">
-      <body className={cairo.className}>{children}</body>
+      <body className={cairo.className}>
+        {children}
+        <Analytics />
+      </body>
     </html>
   );
 }
