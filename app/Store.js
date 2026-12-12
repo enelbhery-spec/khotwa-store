@@ -1,7 +1,8 @@
 "use client";
 import { useState } from "react";
 import Image from "next/image";
-import { CATEGORIES, OFFERS } from "../lib/categories";
+import Link from "next/link";
+import { CATEGORIES, OFFERS, hrefFor } from "../lib/categories";
 import { parseColor, splitColors } from "../lib/colors";
 
 const WA = process.env.NEXT_PUBLIC_WHATSAPP || "";
@@ -12,10 +13,10 @@ const PHONE = /^01[0125]\d{8}$/;
 const clean = (s) => s.replace(/[٠-٩]/g, (d) => "٠١٢٣٤٥٦٧٨٩".indexOf(d)).replace(/[\s-]/g, "");
 const CUST0 = { name: "", phone: "", phone2: "", gov: "", area: "", address: "" };
 
-export default function Store({ initial, failed }) {
+export default function Store({ initial, failed, initialCat = "الكل" }) {
   const items = initial;
   const state = failed ? "error" : "ok";
-  const [cat, setCat] = useState("الكل");
+  const cat = initialCat;
   const [q, setQ] = useState("");
   const [sel, setSel] = useState({});
   const [col, setCol] = useState({});
@@ -111,17 +112,17 @@ export default function Store({ initial, failed }) {
 
       <section className="hero">
         <div className="wrap">
-          <h1>أحذية بس. مقاسك وسعرك وعلى باب بيتك.</h1>
+          <h1>{cat === "الكل" ? "أحذية بس. مقاسك وسعرك وعلى باب بيتك." : cat}</h1>
           <p>رياضي وكاجوال وكلاسيك للرجالي والحريمي والأطفال.</p>
         </div>
       </section>
 
       <main className="wrap">
-        <div className="cats" role="group" aria-label="الأقسام">
+        <nav className="cats" aria-label="الأقسام">
           {CATS.map((c) => (
-            <button key={c} className="chip" aria-pressed={c === cat} onClick={() => setCat(c)}>{c}</button>
+            <Link key={c} href={hrefFor(c)} className="chip" aria-current={c === cat ? "page" : undefined}>{c}</Link>
           ))}
-        </div>
+        </nav>
 
         <div className="grid">
           {state === "loading" && <div className="note">جاري تحميل الأحذية...</div>}
