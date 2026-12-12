@@ -79,3 +79,6 @@ a.chip{text-decoration:none;display:inline-block}
 .crumbs{padding:14px 0 0;font-size:14px;color:var(--mut)}
 .crumbs a{text-decoration:none}
 .grid.one{grid-template-columns:minmax(260px,480px)}
+
+.box textarea{width:100%;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit;padding:9px 10px;resize:vertical}
+.desc{margin:4px 0;white-space:pre-line;font-size:15px;line-height:1.8}

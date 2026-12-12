@@ -168,6 +168,7 @@ export default function Store({ initial, failed, initialCat = "الكل", produc
                 )}
                 <div className="meta">{p.category}</div>
                 <div className="price">{p.price} ج.م{p.old_price ? <s>{p.old_price}</s> : null}</div>
+                {product && p.description && <p className="desc">{p.description}</p>}
                 {(p.colors || []).length > 0 && (
                   <>
                     <div className="lbl">اللون{col[p.id] ? ": " + col[p.id] : ""}</div>

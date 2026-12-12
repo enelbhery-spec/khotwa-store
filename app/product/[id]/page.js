@@ -5,7 +5,7 @@ import { supabase } from "../../../lib/supabase";
 export const revalidate = 60;
 
 const SITE = process.env.NEXT_PUBLIC_SITE_URL || "https://khotwa-store-seven.vercel.app";
-const COLS = "id,name,category,price,old_price,sizes,colors,image_url,badge,created_at";
+const COLS = "id,name,category,price,old_price,sizes,colors,image_url,badge,description,created_at";
 
 async function getOne(id) {
   const n = Number(id);
@@ -18,7 +18,9 @@ export async function generateMetadata({ params }) {
   const p = await getOne(params.id);
   if (!p) return {};
   const title = `${p.name} | خطوة ستور`;
-  const description = `${p.name} - ${p.category} بسعر ${p.price} ج.م، الدفع عند الاستلام وشحن لكل المحافظات.`;
+  const description = p.description
+    ? p.description.replace(/\s+/g, " ").slice(0, 150)
+    : `${p.name} - ${p.category} بسعر ${p.price} ج.م، الدفع عند الاستلام وشحن لكل المحافظات.`;
   return {
     title,
     description,
@@ -36,6 +38,7 @@ export default async function Page({ params }) {
     "@type": "Product",
     name: p.name,
     category: p.category,
+    ...(p.description ? { description: p.description } : {}),
     ...(p.image_url ? { image: [p.image_url] } : {}),
     offers: {
       "@type": "Offer",

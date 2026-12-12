@@ -22,7 +22,7 @@ async function shrink(file, max = 1000) {
     return null;
   }
 }
-const EMPTY = { name: "", category: CATEGORIES[0], price: "", old_price: "", sizes: SETS["رجالي"], colors: "", badge: "" };
+const EMPTY = { name: "", category: CATEGORIES[0], price: "", old_price: "", sizes: SETS["رجالي"], colors: "", badge: "", description: "" };
 
 export default function Admin() {
   const [user, setUser] = useState(null);
@@ -62,6 +62,7 @@ export default function Admin() {
       sizes: (p.sizes || []).join(","),
       colors: (p.colors || []).join(", "),
       badge: p.badge || "",
+      description: p.description || "",
     });
     setFile(null);
     setNote("");
@@ -112,13 +113,14 @@ export default function Admin() {
         sizes: f.sizes.split(/[,،\s]+/).filter(Boolean),
         colors: colorList(f.colors),
         badge: f.badge.trim() || null,
+        description: f.description.trim() || null,
       };
       if (image_url) row.image_url = image_url;
       const { error } = editId
         ? await supabase.from("products").update(row).eq("id", editId)
         : await supabase.from("products").insert(row);
       if (error) throw error;
-      setF({ ...f, name: "", price: "", old_price: "", colors: "", badge: "" });
+      setF({ ...f, name: "", price: "", old_price: "", colors: "", badge: "", description: "" });
       setEditId(null);
       setFile(null);
       form.reset();
@@ -208,6 +210,8 @@ export default function Admin() {
               onClick={() => toggleColor(n)} />
           ))}
         </div>
+        <label htmlFor="d">وصف المنتج (اختياري)</label>
+        <textarea id="d" rows={4} maxLength={1000} placeholder="الخامة، المميزات، طريقة العناية..." value={f.description} onChange={(e) => setF({ ...f, description: e.target.value })} />
         <label htmlFor="i">صورة المنتج (يفضل أقل من 1 ميجا){editId ? " - اتركها فاضية للإبقاء على الصورة الحالية" : ""}</label>
         <input id="i" type="file" accept="image/*" onChange={(e) => setFile(e.target.files[0] || null)} />
         <button className="btn" disabled={busy} style={{ width: "100%", marginTop: 14 }}>
