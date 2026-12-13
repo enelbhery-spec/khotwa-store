@@ -2,7 +2,7 @@
 import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { CATEGORIES, OFFERS, hrefFor } from "../lib/categories";
+import { CATEGORIES, OFFERS, BRAND, hrefFor } from "../lib/categories";
 import { parseColor, splitColors } from "../lib/colors";
 
 const WA = process.env.NEXT_PUBLIC_WHATSAPP || "";
@@ -171,6 +171,7 @@ export default function Store({ initial, failed, initialCat = "الكل", produc
                 ) : "👟"}
               </div>
               <div className="info">
+                <div className="brand">{BRAND}</div>
                 {product ? (
                   <h1 className="ph">{p.name}</h1>
                 ) : (

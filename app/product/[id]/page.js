@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
 import Store from "../../Store";
 import { supabase } from "../../../lib/supabase";
+import { BRAND } from "../../../lib/categories";
 
 export const revalidate = 60;
 
@@ -39,6 +40,7 @@ export default async function Page({ params }) {
     "@context": "https://schema.org",
     "@type": "Product",
     name: p.name,
+    brand: { "@type": "Brand", name: BRAND },
     category: p.category,
     ...(p.description ? { description: p.description } : {}),
     ...(p.image_url ? { image: [p.image_url] } : {}),
