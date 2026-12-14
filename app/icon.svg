@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="512" height="512" role="img" aria-label="خطوة ستور">
+<g transform="translate(0 0) scale(1.0)">
+  <rect width="128" height="128" rx="30" fill="#FFC400"/>
+  <g transform="translate(22 31) scale(.84)">
+    <path d="M4 60 H100 Q106 60 105 65 Q104 71 96 71 H12 Q2 71 4 60 Z" fill="#14171C"/>
+    <path d="M7 56 L12 30 Q13 22 21 24 L40 29 Q50 20 60 14 L69 11 Q73 24 82 32 Q96 37 104 45 Q108 51 105 56 Z" fill="#14171C"/>
+    <path d="M52 30 L60 38 M60 24 L68 33 M68 19 L75 28" stroke="#FFC400" stroke-width="3.2" stroke-linecap="round" fill="none"/>
+    <path d="M-4 40 H8 M-8 49 H5" stroke="#14171C" stroke-width="4" stroke-linecap="round" opacity=".55"/>
+  </g>
+</g>
+</svg>
